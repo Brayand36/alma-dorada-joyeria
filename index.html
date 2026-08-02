@@ -435,8 +435,8 @@
         <a class="icon-link" id="tiktokHeaderLink" href="#" target="_blank" title="TikTok">
           <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M16.5 2h-3.2v13.6c0 1.6-1.3 2.9-2.9 2.9-1.6 0-2.9-1.3-2.9-2.9 0-1.6 1.3-2.9 2.9-2.9.3 0 .6 0 .9.1V9.6c-.3 0-.6-.1-.9-.1-3.4 0-6.2 2.8-6.2 6.2S7.1 22 10.5 22s6.2-2.8 6.2-6.2V9.1c1.2.9 2.7 1.4 4.3 1.4V7.3c-2.5 0-4.5-1.9-4.5-4.3V2z"/></svg>
         </a>
-        <a class="icon-link" id="tiktokHeaderLink" href="#" target="_blank" title="TikTok">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M14 3v10.5a3.5 3.5 0 1 1-3-3.46"/><path d="M14 3a5 5 0 0 0 5 5"/></svg>
+        <a class="icon-link" id="facebookHeaderLink" href="#" target="_blank" title="Facebook">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M13.5 22v-8.4h2.8l.4-3.3h-3.2V8.1c0-.95.26-1.6 1.63-1.6h1.74V3.5c-.3-.04-1.33-.13-2.53-.13-2.5 0-4.22 1.53-4.22 4.34v2.42H7.3v3.3h2.85V22h3.35z"/></svg>
         </a>
         <button class="icon-link" id="cartOpenBtn" title="Carrito" style="position:relative;">
           <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="9" cy="21" r="1.5"/><circle cx="19" cy="21" r="1.5"/><path d="M2 3h2l2.6 12.6a2 2 0 0 0 2 1.6h8.8a2 2 0 0 0 2-1.6L21 7H6"/></svg>
@@ -513,7 +513,7 @@
           <a id="footWhatsapp" href="#" target="_blank">Escríbenos por WhatsApp</a>
           <a id="footInstagram" href="#" target="_blank">Síguenos en Instagram</a>
           <a id="footTiktok" href="#" target="_blank">Síguenos en TikTok</a>
-          <a id="footTiktok" href="#" target="_blank">Síguenos en TikTok</a>
+          <a id="footFacebook" href="#" target="_blank">Síguenos en Facebook</a>
           <a href="#" onclick="scrollToId('productGrid'); return false;">Ver catálogo</a>
         </div>
         <div class="foot-col">
@@ -523,6 +523,11 @@
       </div>
       <div class="foot-bottom">
         <span>© <span id="yearNow"></span> Alma Dorada Joyería. Todas las piezas sujetas a disponibilidad.</span>
+        <span>
+          <a href="#" id="openPrivacyPolicy">Tratamiento de datos</a>
+          &nbsp;·&nbsp;
+          <a href="#" id="openReturnsPolicy">Cambios y devoluciones</a>
+        </span>
       </div>
     </div>
   </footer>
@@ -569,6 +574,41 @@
           <strong id="cartSubtotalText" class="serif">$0</strong>
         </div>
         <button class="btn-gold" style="width:100%; padding:13px; margin-top:16px;" id="cartCheckoutBtn">Finalizar compra</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ================= POLÍTICAS ================= -->
+<div class="overlay" id="privacyOverlay">
+  <div class="modal modal-wide">
+    <button class="modal-close" data-close="privacyOverlay">&times;</button>
+    <div class="pm-body">
+      <h3 class="serif" style="font-size:26px; margin-bottom:6px;">Tratamiento de datos personales</h3>
+      <p class="small-note" style="margin-top:0; margin-bottom:18px;">Última actualización: 2026.</p>
+      <div style="font-size:14px; color:var(--ivory-dim); line-height:1.7;">
+        <p style="margin-bottom:14px;">En <strong style="color:var(--ivory);">Alma Dorada Joyería</strong> recopilamos únicamente los datos necesarios para atenderte: nombre, apellido, teléfono, correo (si lo compartes) y dirección de envío. Los recolectamos cuando haces un pedido, reclamas un cupón o nos escribes por algún medio de contacto.</p>
+        <p style="margin-bottom:14px;"><strong style="color:var(--ivory);">¿Para qué usamos tus datos?</strong> Exclusivamente para: procesar y coordinar tu pedido, contactarte sobre su estado o entrega, entregarte el cupón que reclamaste, y — solo si marcaste la casilla de aceptación — enviarte novedades y promociones. Nunca vendemos ni compartimos tus datos con terceros ajenos a la operación de tu pedido.</p>
+        <p style="margin-bottom:14px;"><strong style="color:var(--ivory);">¿Dónde se guardan?</strong> En una base de datos con acceso restringido (Google Firebase), a la que solo el equipo autorizado de Alma Dorada puede ingresar.</p>
+        <p style="margin-bottom:14px;"><strong style="color:var(--ivory);">Tus derechos:</strong> en cualquier momento puedes solicitar conocer, actualizar, corregir o pedir la eliminación de tus datos, escribiéndonos por WhatsApp o al correo de contacto que aparece en el pie de esta página. Esta política se ofrece conforme a los principios de la Ley 1581 de 2012 (Colombia) sobre protección de datos personales.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="overlay" id="returnsOverlay">
+  <div class="modal modal-wide">
+    <button class="modal-close" data-close="returnsOverlay">&times;</button>
+    <div class="pm-body">
+      <h3 class="serif" style="font-size:26px; margin-bottom:6px;">Cambios y devoluciones</h3>
+      <p class="small-note" style="margin-top:0; margin-bottom:18px;">Última actualización: 2026.</p>
+      <div style="font-size:14px; color:var(--ivory-dim); line-height:1.7;">
+        <p style="margin-bottom:14px;">Tu satisfacción es importante para nosotros. Los cambios o devoluciones se gestionan <strong style="color:var(--ivory);">una vez confirmamos que el pedido llegó a tus manos</strong> — no antes, ya que mientras la pieza está en camino no podemos verificar su estado.</p>
+        <p style="margin-bottom:14px;"><strong style="color:var(--ivory);">¿Cuándo puedes solicitar un cambio?</strong> Tienes hasta 5 días hábiles después de recibido el pedido para escribirnos si la pieza llegó con algún defecto, daño de fabricación, o no corresponde a lo que pediste. Cuéntanos qué pasó y compártenos una foto o video del producto.</p>
+        <p style="margin-bottom:14px;"><strong style="color:var(--ivory);">Condiciones:</strong> la pieza debe estar sin uso, en las mismas condiciones en que la recibiste, y de ser posible con su empaque original.</p>
+        <p style="margin-bottom:14px;"><strong style="color:var(--ivory);">¿Cómo se procesa?</strong> Escríbenos por WhatsApp contándonos tu caso. Una vez confirmemos el estado de la pieza (con las fotos/video que nos compartas, o al recibirla de vuelta si es necesario), coordinamos el cambio, una nota de crédito o el reembolso, según corresponda.</p>
+        <p style="margin-bottom:14px;"><strong style="color:var(--ivory);">Nota:</strong> si el cambio es por decisión personal (no por un defecto o error nuestro), el costo del envío de devolución corre por cuenta del cliente. Si el error fue nuestro, nosotros lo cubrimos.</p>
+        <p>Ante cualquier duda sobre tu pedido, contáctanos por WhatsApp — con gusto te ayudamos a resolverlo.</p>
       </div>
     </div>
   </div>
@@ -630,7 +670,7 @@
           <input type="checkbox" id="coMarketing">
           Acepto recibir novedades y promociones de Alma Dorada Joyería
         </label>
-        <p class="small-note">Tus datos se usan únicamente para procesar y coordinar este pedido. No los compartimos con terceros.</p>
+        <p class="small-note">Tus datos se usan únicamente para procesar y coordinar este pedido. No los compartimos con terceros. <a href="#" onclick="openOverlay('privacyOverlay'); return false;" style="text-decoration:underline; color:var(--gold-bright);">Ver política completa</a>.</p>
         <div class="co-nav">
           <span></span>
           <button class="btn-gold" onclick="goToStep(2)">Continuar a envío →</button>
@@ -743,7 +783,7 @@
         <button class="btn-gold" style="width:100%; padding:13px;" id="couponSubmitBtn">Obtener mi cupón</button>
         <br>
         <button class="link-skip" data-close="couponOverlay">Prefiero solo ver el catálogo</button>
-        <p class="small-note" style="margin-top:14px;">Usamos estos datos únicamente para entregarte tu cupón y contactarte sobre novedades de Alma Dorada. No los compartimos con terceros.</p>
+        <p class="small-note" style="margin-top:14px;">Usamos estos datos únicamente para entregarte tu cupón y contactarte sobre novedades de Alma Dorada. No los compartimos con terceros. <a href="#" onclick="openOverlay('privacyOverlay'); return false;" style="text-decoration:underline; color:var(--gold-bright);">Ver política completa</a>.</p>
       </div>
 
       <div id="couponDuplicateNote" class="small-note" style="display:none; color:#A66A1A; margin-bottom:10px;">Ya habías reclamado este cupón con estos datos — aquí está tu código nuevamente.</div>
@@ -924,7 +964,7 @@
           <div class="field" style="margin:0;"><label>Dirección</label><input type="text" id="cfgAddress"></div>
           <div class="field" style="margin:0; grid-column:1/-1;"><label>Enlace de Instagram</label><input type="text" id="cfgInstagram" placeholder="https://instagram.com/almadoradajoyeria"></div>
           <div class="field" style="margin:0; grid-column:1/-1;"><label>Enlace de TikTok</label><input type="text" id="cfgTiktok" placeholder="https://tiktok.com/@almadoradajoyeria"></div>
-          <div class="field" style="margin:0; grid-column:1/-1;"><label>Enlace de TikTok</label><input type="text" id="cfgTiktok" placeholder="https://tiktok.com/@almadoradajoyeria"></div>
+          <div class="field" style="margin:0; grid-column:1/-1;"><label>Enlace de Facebook</label><input type="text" id="cfgFacebook" placeholder="https://facebook.com/almadoradajoyeria"></div>
         </div>
         <h3 style="margin-top:22px;">Medios de pago</h3>
         <p class="small-note" style="margin-top:0;">Escribe uno por línea. El primero que empiece con "Nequi" o "Transferencia" puede incluir el número/cuenta después de un guion, ej: "Nequi - 3212912180".</p>
@@ -1132,6 +1172,7 @@ const DEFAULT_SETTINGS = {
   address:'Zipaquirá, Cundinamarca, Colombia',
   instagram:'https://instagram.com/almadoradajoyeria',
   tiktok:'https://tiktok.com/@almadoradajoyeria',
+  facebook:'https://facebook.com/almadoradajoyeria',
   tiktok:'https://tiktok.com/@almadoradajoyeria',
   payments:['Nequi - 3212912180','Pago contra entrega (+5% recargo)','Transferencia Bancaria - Nu 85979922','Coordinar por WhatsApp'],
   couponActive:true,
@@ -1221,6 +1262,8 @@ function renderCartUI(){
   document.getElementById('cartSubtotalText').textContent = fmtPrice(cartSubtotal());
 }
 document.getElementById('cartOpenBtn').addEventListener('click', ()=>{ renderCartUI(); openOverlay('cartOverlay'); });
+document.getElementById('openPrivacyPolicy').addEventListener('click', (e)=>{ e.preventDefault(); openOverlay('privacyOverlay'); });
+document.getElementById('openReturnsPolicy').addEventListener('click', (e)=>{ e.preventDefault(); openOverlay('returnsOverlay'); });
 document.getElementById('cartCheckoutBtn').addEventListener('click', ()=>{
   if(!CART.length) return;
   closeOverlay('cartOverlay');
@@ -1409,7 +1452,9 @@ function renderFooterAndSettings(){
   document.getElementById('footWhatsapp').href = `https://wa.me/${SETTINGS.whatsapp}?text=${encodeURIComponent('Hola Alma Dorada, tengo una pregunta.')}`;
   document.getElementById('footInstagram').href = SETTINGS.instagram || '#';
   document.getElementById('footTiktok').href = SETTINGS.tiktok || '#';
+  document.getElementById('footFacebook').href = SETTINGS.facebook || '#';
   document.getElementById('tiktokHeaderLink').href = SETTINGS.tiktok || '#';
+  document.getElementById('facebookHeaderLink').href = SETTINGS.facebook || '#';
   document.getElementById('instaHeaderLink').href = SETTINGS.instagram || '#';
   document.getElementById('footPayments').innerHTML = renderPublicPayTags(SETTINGS.payments);
   document.getElementById('yearNow').textContent = new Date().getFullYear();
@@ -2196,7 +2241,7 @@ function fillContactForm(){
   document.getElementById('cfgAddress').value = SETTINGS.address;
   document.getElementById('cfgInstagram').value = SETTINGS.instagram || '';
   document.getElementById('cfgTiktok').value = SETTINGS.tiktok || '';
-  document.getElementById('cfgTiktok').value = SETTINGS.tiktok || '';
+  document.getElementById('cfgFacebook').value = SETTINGS.facebook || '';
   document.getElementById('cfgPayments').value = (SETTINGS.payments||[]).join('\n');
 }
 document.getElementById('saveContactBtn').addEventListener('click', async ()=>{
@@ -2206,7 +2251,7 @@ document.getElementById('saveContactBtn').addEventListener('click', async ()=>{
   SETTINGS.address = document.getElementById('cfgAddress').value.trim();
   SETTINGS.instagram = document.getElementById('cfgInstagram').value.trim();
   SETTINGS.tiktok = document.getElementById('cfgTiktok').value.trim();
-  SETTINGS.tiktok = document.getElementById('cfgTiktok').value.trim();
+  SETTINGS.facebook = document.getElementById('cfgFacebook').value.trim();
   SETTINGS.payments = document.getElementById('cfgPayments').value.split('\n').map(x=>x.trim()).filter(Boolean);
   await saveSettings();
   renderFooterAndSettings();
