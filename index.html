@@ -25,8 +25,10 @@
   *{box-sizing:border-box; margin:0; padding:0;}
   html{
     scroll-behavior:smooth;
-    background:var(--gold);
+    background:var(--ink);
     overscroll-behavior-y:none;
+    overflow-x:hidden;
+    width:100%;
   }
   body{
     background:var(--ink);
@@ -37,6 +39,7 @@
     min-height:100vh;
     overscroll-behavior-y:none;
     overflow-x:hidden;
+    width:100%;
   }
   h1,h2,h3,.serif{font-family:'Cormorant Garamond', serif; font-weight:500;}
   a{color:inherit;}
@@ -385,6 +388,16 @@
   .dz-remove{font-size:11px; text-decoration:underline; margin-top:6px; display:none; background:none; border:none; color:var(--ivory-dim); position:relative; z-index:2;}
 
   @media(max-width:640px){
+    .container{padding:0 18px;}
+    .topbar{flex-wrap:wrap; gap:10px 0; padding:12px 0;}
+    .brand{gap:10px;}
+    .brand .hallmark{width:36px; height:36px;}
+    .brand-name{font-size:18px;}
+    .brand-tag{font-size:9px; letter-spacing:2px;}
+    .nav-actions{gap:6px; flex-wrap:wrap; justify-content:flex-end;}
+    .icon-link{width:30px; height:30px;}
+    .icon-link svg{width:13px; height:13px;}
+    .nav-actions .btn-ghost{padding:7px 12px; font-size:10px;}
     .toolbar-row{flex-wrap:wrap; align-items:center;}
     .search-wrap{flex:1 1 auto; min-width:0;}
     .filter-toggle-btn{display:flex;}
