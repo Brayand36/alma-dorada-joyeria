@@ -167,7 +167,7 @@
     aspect-ratio:1; background:radial-gradient(circle at 30% 25%, #F2E7CC, var(--ink-soft));
     display:flex; align-items:center; justify-content:center; position:relative; overflow:hidden;
   }
-  .card-media img{width:100%; height:100%; object-fit:cover;}
+  .card-media img{width:100%; height:100%; object-fit:contain; padding:8px;}
   .card-media svg{width:52%; height:52%; opacity:.85;}
   .card-badge{position:absolute; top:12px; left:12px;}
   .card-body{padding:16px 18px 18px; display:flex; flex-direction:column; gap:6px; flex:1;}
@@ -197,7 +197,7 @@
 
   /* product modal */
   .pm-media{aspect-ratio:16/10; background:radial-gradient(circle at 30% 25%, #F2E7CC, var(--ink-soft)); display:flex; align-items:center; justify-content:center; overflow:hidden; position:relative;}
-  .pm-media img{width:100%; height:100%; object-fit:cover;}
+  .pm-media img{width:100%; height:100%; object-fit:contain; padding:10px;}
   .pm-media svg{width:34%; height:34%; opacity:.85;}
   .pm-media img.zoomable{cursor:zoom-in; transition:transform .18s ease-out; transform-origin:center center;}
   .pm-media img.zoomable.zoomed{transform:scale(2.3); cursor:zoom-out;}
@@ -207,6 +207,13 @@
     pointer-events:none;
   }
   .pm-body{padding:28px 30px 32px;}
+  .pm-thumbs{display:flex; gap:8px; padding:10px 14px; flex-wrap:wrap;}
+  .pm-thumb{
+    width:52px; height:52px; border-radius:4px; overflow:hidden; cursor:pointer;
+    border:2px solid transparent; background:radial-gradient(circle at 30% 25%, #F2E7CC, var(--ink-soft)); flex-shrink:0;
+  }
+  .pm-thumb img{width:100%; height:100%; object-fit:contain; padding:3px;}
+  .pm-thumb.active{border-color:var(--gold);}
   .pm-cat{font-size:11px; letter-spacing:2px; text-transform:uppercase; color:var(--gold); margin-bottom:8px;}
   .pm-body h3{font-size:30px; margin-bottom:10px;}
   .pm-price{font-size:22px; color:var(--gold-bright); margin-bottom:14px;}
@@ -382,6 +389,13 @@
   .dropzone:hover, .dropzone.dragover{border-color:var(--gold); color:var(--gold-bright);}
   .dropzone input[type=file]{position:absolute; inset:0; opacity:0; cursor:pointer;}
   .dropzone .dz-preview{max-width:140px; max-height:140px; margin:0 auto 10px; border-radius:4px; display:none; object-fit:cover;}
+  .gallery-thumb{position:relative; width:74px; height:74px; border-radius:4px; overflow:hidden; border:1px solid var(--ink-line); background:radial-gradient(circle at 30% 25%, #F2E7CC, var(--ink-soft));}
+  .gallery-thumb img{width:100%; height:100%; object-fit:contain; padding:4px;}
+  .gallery-thumb .gt-remove{
+    position:absolute; top:2px; right:2px; width:18px; height:18px; border-radius:50%;
+    background:rgba(10,8,5,.7); color:#fff; border:none; font-size:12px; line-height:1; cursor:pointer;
+    display:flex; align-items:center; justify-content:center;
+  }
   .dz-remove{font-size:11px; text-decoration:underline; margin-top:6px; display:none; background:none; border:none; color:var(--ivory-dim); position:relative; z-index:2;}
 
   @media(max-width:640px){
@@ -555,6 +569,7 @@
   <div class="modal">
     <button class="modal-close" data-close="productOverlay">&times;</button>
     <div class="pm-media" id="pmMedia"></div>
+    <div class="pm-thumbs" id="pmThumbs"></div>
     <div class="pm-body">
       <div class="pm-cat" id="pmCat"></div>
       <h3 class="serif" id="pmName"></h3>
@@ -882,15 +897,21 @@
           <div class="field" style="margin:0;"><label>Disponibilidad (unidades)</label><input type="number" id="pStock" placeholder="5"></div>
         </div>
         <div class="field" style="margin-bottom:14px;">
-          <label>Imagen del producto</label>
+          <label>Fotos del producto (hasta 5)</label>
+          <p class="small-note" style="margin-top:0;">Cada foto se ve completa, respetando su forma original (sin recortarla). Arrastra una o varias a la vez.</p>
           <div class="dropzone" id="dropzone">
-            <img class="dz-preview" id="dzPreview">
-            <div id="dzText">Arrastra una imagen desde tu explorador de archivos aquí,<br>o haz clic para buscarla</div>
-            <input type="file" id="dzFileInput" accept="image/*">
+            <div id="dzText">Arrastra una o varias imágenes desde tu explorador de archivos aquí,<br>o haz clic para buscarlas</div>
+            <input type="file" id="dzFileInput" accept="image/*" multiple>
           </div>
-          <button type="button" class="dz-remove" id="dzRemoveBtn">Quitar imagen</button>
+          <div id="pGalleryPreview" style="display:flex; flex-wrap:wrap; gap:10px; margin-top:12px;"></div>
         </div>
-        <div class="field" style="margin:0 0 14px;"><label>o pega la URL de una imagen (opcional)</label><input type="text" id="pImageUrl" placeholder="https://..."></div>
+        <div class="field" style="display:flex; gap:8px; align-items:flex-end; margin:0 0 14px;">
+          <div style="flex:1;">
+            <label>o pega la URL de una imagen (opcional)</label>
+            <input type="text" id="pImageUrl" placeholder="https://...">
+          </div>
+          <button type="button" class="btn-ghost" id="addImageUrlBtn">Agregar</button>
+        </div>
         <div class="field" style="margin:0 0 14px;"><label>Descripción</label><textarea id="pDesc" rows="3" placeholder="Detalles del material, tamaño, etc."></textarea></div>
         <div class="form-actions">
           <button class="btn-gold" id="saveProductBtn">Guardar producto</button>
@@ -1155,7 +1176,7 @@ async function saveSettings(){
 
 /* Comprime la imagen en el navegador antes de guardarla como texto dentro del documento
    (así no necesitamos Firebase Storage ni tarjeta de pago) */
-function compressImageFile(file, maxWidth=900, quality=0.72){
+function compressImageFile(file, maxWidth=750, quality=0.65){
   return new Promise((resolve, reject)=>{
     const reader = new FileReader();
     reader.onload = (e)=>{
@@ -1207,7 +1228,7 @@ let SETTINGS = {};
 let LEADS = [];
 let ORDERS = [];
 let CURRENT_ADMIN = null;
-let PENDING_IMAGE_DATAURL = null; // new upload staged in the product form, not yet saved
+let PENDING_IMAGES = []; // imágenes en edición del formulario de producto, aún no guardadas
 
 /* ================= CARRITO ================= */
 let CART = [];
@@ -1260,7 +1281,7 @@ function renderCartUI(){
   totals.style.display = 'block';
   wrap.innerHTML = CART.map(i=>{
     const product = PRODUCTS.find(p=>p.id===i.productId);
-    const src = product ? productImageSrc(product) : null;
+    const src = product ? (productImages(product)[0] || null) : null;
     const thumb = src
       ? `<img src="${src}" alt="${i.name}" style="width:48px; height:48px; border-radius:4px; object-fit:cover; border:1px solid var(--ink-line); flex-shrink:0;">`
       : `<div style="width:48px; height:48px; border-radius:4px; border:1px solid var(--ink-line); flex-shrink:0; display:flex; align-items:center; justify-content:center; background:var(--ink-soft);">${iconFor(product ? product.category : '')}</div>`;
@@ -1347,6 +1368,12 @@ function productImageSrc(p){
   if(p.imageMode==='url' && p.imageUrl) return p.imageUrl;
   return null;
 }
+/* Devuelve la lista de imágenes de un producto. Compatible con productos antiguos de una sola foto. */
+function productImages(p){
+  if(Array.isArray(p.images) && p.images.length) return p.images;
+  const legacy = productImageSrc(p);
+  return legacy ? [legacy] : [];
+}
 
 /* ================= RENDER: PUBLIC CATALOG ================= */
 function populateCategoryFilter(){
@@ -1385,7 +1412,7 @@ function renderGrid(){
   document.getElementById('resultCount').textContent = `${list.length} pieza${list.length===1?'':'s'}`;
   document.getElementById('emptyState').style.display = list.length ? 'none' : 'block';
   grid.innerHTML = list.map(p=>{
-    const src = productImageSrc(p);
+    const src = productImages(p)[0] || null;
     return `
     <div class="card" onclick="openProduct('${p.id}')">
       <div class="card-media">
@@ -1403,11 +1430,8 @@ function renderGrid(){
 
 let CURRENT_PRODUCT_ID = null;
 
-function openProduct(id){
-  const p = PRODUCTS.find(x=>x.id===id);
-  if(!p) return;
-  CURRENT_PRODUCT_ID = id;
-  const src = productImageSrc(p);
+function renderProductMainImage(p, imgs, index){
+  const src = imgs[index];
   const media = document.getElementById('pmMedia');
   if(src){
     media.innerHTML = `<img id="pmZoomImg" class="zoomable" src="${src}" alt="${p.name}"><span class="zoom-hint">Clic para hacer zoom</span>`;
@@ -1423,6 +1447,31 @@ function openProduct(id){
   } else {
     media.innerHTML = iconFor(p.category);
   }
+}
+function renderProductThumbs(p, imgs){
+  const wrap = document.getElementById('pmThumbs');
+  if(imgs.length <= 1){ wrap.innerHTML = ''; return; }
+  wrap.innerHTML = imgs.map((src,i)=>`
+    <div class="pm-thumb ${i===0?'active':''}" data-idx="${i}" onclick="selectProductThumb(${i})">
+      <img src="${src}" alt="${p.name} ${i+1}">
+    </div>
+  `).join('');
+}
+function selectProductThumb(index){
+  const p = PRODUCTS.find(x=>x.id===CURRENT_PRODUCT_ID);
+  if(!p) return;
+  const imgs = productImages(p);
+  renderProductMainImage(p, imgs, index);
+  document.querySelectorAll('.pm-thumb').forEach(el=>el.classList.toggle('active', +el.dataset.idx===index));
+}
+
+function openProduct(id){
+  const p = PRODUCTS.find(x=>x.id===id);
+  if(!p) return;
+  CURRENT_PRODUCT_ID = id;
+  const imgs = productImages(p);
+  renderProductMainImage(p, imgs, 0);
+  renderProductThumbs(p, imgs);
   document.getElementById('pmCat').textContent = p.category||'';
   document.getElementById('pmName').textContent = p.name;
   document.getElementById('pmBadge').innerHTML = stockBadge(p.stock);
@@ -1992,53 +2041,76 @@ document.querySelectorAll('.admin-tab').forEach(tab=>{
   });
 });
 
-/* ================= ADMIN: DRAG & DROP IMAGE ================= */
+/* ================= ADMIN: GALERÍA DE IMÁGENES (drag & drop, hasta 5) ================= */
+const MAX_PRODUCT_IMAGES = 5;
 const dropzone = document.getElementById('dropzone');
 const dzFileInput = document.getElementById('dzFileInput');
-const dzPreview = document.getElementById('dzPreview');
 const dzText = document.getElementById('dzText');
-const dzRemoveBtn = document.getElementById('dzRemoveBtn');
+const galleryPreviewWrap = document.getElementById('pGalleryPreview');
 
-async function handleFile(file){
-  if(!file || !file.type.startsWith('image/')) return;
-  const originalText = dzText.innerHTML;
-  dzText.textContent = 'Optimizando imagen...';
-  const dataUrl = await compressImageFile(file);
-  PENDING_IMAGE_DATAURL = dataUrl;
-  dzPreview.src = PENDING_IMAGE_DATAURL;
-  dzPreview.style.display='block';
-  dzText.style.display='none';
-  dzText.innerHTML = originalText;
-  dzRemoveBtn.style.display='inline-block';
-  document.getElementById('pImageUrl').value='';
+function renderGalleryPreview(){
+  galleryPreviewWrap.innerHTML = PENDING_IMAGES.map((src, i)=>`
+    <div class="gallery-thumb">
+      <img src="${src}">
+      <button type="button" class="gt-remove" onclick="removePendingImage(${i})">&times;</button>
+    </div>
+  `).join('');
 }
-dzFileInput.addEventListener('change', (e)=> handleFile(e.target.files[0]));
+function removePendingImage(index){
+  PENDING_IMAGES.splice(index, 1);
+  renderGalleryPreview();
+}
+
+async function handleFiles(fileList){
+  const files = Array.from(fileList || []).filter(f=>f.type.startsWith('image/'));
+  if(!files.length) return;
+  const room = MAX_PRODUCT_IMAGES - PENDING_IMAGES.length;
+  if(room <= 0){
+    alert(`Ya tienes el máximo de ${MAX_PRODUCT_IMAGES} fotos para este producto. Quita alguna para agregar otra.`);
+    return;
+  }
+  const toProcess = files.slice(0, room);
+  if(files.length > room){
+    alert(`Solo se agregaron ${room} foto(s): el máximo por producto es ${MAX_PRODUCT_IMAGES}.`);
+  }
+  const originalText = dzText.innerHTML;
+  dzText.textContent = 'Optimizando imágenes...';
+  for(const file of toProcess){
+    const dataUrl = await compressImageFile(file);
+    PENDING_IMAGES.push(dataUrl);
+  }
+  dzText.innerHTML = originalText;
+  renderGalleryPreview();
+}
+dzFileInput.addEventListener('change', (e)=>{ handleFiles(e.target.files); dzFileInput.value=''; });
 dropzone.addEventListener('dragover', (e)=>{ e.preventDefault(); dropzone.classList.add('dragover'); });
 dropzone.addEventListener('dragleave', ()=> dropzone.classList.remove('dragover'));
 dropzone.addEventListener('drop', (e)=>{
   e.preventDefault(); dropzone.classList.remove('dragover');
-  if(e.dataTransfer.files && e.dataTransfer.files[0]) handleFile(e.dataTransfer.files[0]);
+  if(e.dataTransfer.files && e.dataTransfer.files.length) handleFiles(e.dataTransfer.files);
 });
-dzRemoveBtn.addEventListener('click', ()=>{
-  PENDING_IMAGE_DATAURL = 'REMOVE';
-  dzPreview.src=''; dzPreview.style.display='none'; dzText.style.display='block'; dzRemoveBtn.style.display='none';
-  dzFileInput.value='';
-});
-document.getElementById('pImageUrl').addEventListener('input', ()=>{
-  if(document.getElementById('pImageUrl').value.trim()){
-    PENDING_IMAGE_DATAURL = null; // typing a URL cancels a pending upload for this session
-    dzPreview.style.display='none'; dzText.style.display='block'; dzRemoveBtn.style.display='none'; dzFileInput.value='';
+document.getElementById('addImageUrlBtn').addEventListener('click', ()=>{
+  const input = document.getElementById('pImageUrl');
+  const url = input.value.trim();
+  if(!url) return;
+  if(PENDING_IMAGES.length >= MAX_PRODUCT_IMAGES){
+    alert(`Ya tienes el máximo de ${MAX_PRODUCT_IMAGES} fotos para este producto. Quita alguna para agregar otra.`);
+    return;
   }
+  PENDING_IMAGES.push(url);
+  input.value = '';
+  renderGalleryPreview();
 });
 
 /* ================= ADMIN: PRODUCTS CRUD ================= */
 function renderAdminProductTable(){
   const tbody = document.getElementById('adminProductTable');
   tbody.innerHTML = PRODUCTS.map(p=>{
-    const src = productImageSrc(p);
+    const imgs = productImages(p);
+    const src = imgs[0] || null;
     return `
     <tr>
-      <td>${src ? `<img class="thumb" src="${src}">` : '<span class="edited-note">Sin imagen</span>'}</td>
+      <td>${src ? `<img class="thumb" src="${src}">${imgs.length>1 ? `<span class="edited-note">+${imgs.length-1}</span>` : ''}` : '<span class="edited-note">Sin imagen</span>'}</td>
       <td>${p.name}</td>
       <td>${p.category||''}</td>
       <td>${fmtPrice(p.price)}</td>
@@ -2060,7 +2132,6 @@ document.getElementById('saveProductBtn').addEventListener('click', async ()=>{
   const category = document.getElementById('pCategory').value.trim();
   const price = parseFloat(document.getElementById('pPrice').value) || 0;
   const stock = parseInt(document.getElementById('pStock').value) || 0;
-  const imageUrlInput = document.getElementById('pImageUrl').value.trim();
   const description = document.getElementById('pDesc').value.trim();
   if(!name){ alert('El nombre es obligatorio.'); return; }
 
@@ -2072,19 +2143,15 @@ document.getElementById('saveProductBtn').addEventListener('click', async ()=>{
     Object.assign(product, {name, category, price, stock, description, updatedBy: CURRENT_ADMIN, updatedAt: now});
   } else {
     targetId = 'p'+Date.now();
-    product = {id:targetId, name, category, price, stock, description, imageMode:'none', imageUrl:'', imageData:'', updatedBy: CURRENT_ADMIN, updatedAt: now};
+    product = {id:targetId, name, category, price, stock, description, updatedBy: CURRENT_ADMIN, updatedAt: now};
     PRODUCTS.push(product);
   }
 
-  // resuelve la imagen: nueva subida > URL escrita > quitar > mantener la que ya tenía
-  if(PENDING_IMAGE_DATAURL === 'REMOVE'){
-    product.imageMode = 'none'; product.imageUrl = ''; product.imageData = '';
-  } else if(PENDING_IMAGE_DATAURL){
-    product.imageMode = 'upload'; product.imageUrl = ''; product.imageData = PENDING_IMAGE_DATAURL;
-  } else if(imageUrlInput){
-    product.imageMode = 'url'; product.imageUrl = imageUrlInput; product.imageData = '';
-  }
-  PENDING_IMAGE_DATAURL = null;
+  // guarda la galería tal como quedó armada en el formulario (puede quedar vacía)
+  product.images = [...PENDING_IMAGES];
+  // limpiamos los campos antiguos de una sola imagen para no dejar datos duplicados/confusos
+  product.imageMode = 'none'; product.imageUrl = ''; product.imageData = '';
+  PENDING_IMAGES = [];
 
   await updateProductDoc(product);
   resetProductForm();
@@ -2103,14 +2170,9 @@ function editProduct(id){
   document.getElementById('pPrice').value = p.price;
   document.getElementById('pStock').value = p.stock;
   document.getElementById('pDesc').value = p.description||'';
-  document.getElementById('pImageUrl').value = p.imageMode==='url' ? (p.imageUrl||'') : '';
-  PENDING_IMAGE_DATAURL = null;
-  const src = productImageSrc(p);
-  if(src){
-    dzPreview.src = src; dzPreview.style.display='block'; dzText.style.display='none'; dzRemoveBtn.style.display='inline-block';
-  } else {
-    dzPreview.style.display='none'; dzText.style.display='block'; dzRemoveBtn.style.display='none';
-  }
+  document.getElementById('pImageUrl').value = '';
+  PENDING_IMAGES = [...productImages(p)];
+  renderGalleryPreview();
   document.getElementById('cancelEditBtn').style.display='inline-block';
   window.scrollTo({top:0, behavior:'smooth'});
 }
@@ -2118,8 +2180,9 @@ function resetProductForm(){
   document.getElementById('productFormTitle').textContent = 'Agregar producto';
   document.getElementById('productEditId').value='';
   ['pName','pCategory','pPrice','pStock','pImageUrl','pDesc'].forEach(id=>document.getElementById(id).value='');
-  dzPreview.src=''; dzPreview.style.display='none'; dzText.style.display='block'; dzRemoveBtn.style.display='none'; dzFileInput.value='';
-  PENDING_IMAGE_DATAURL = null;
+  PENDING_IMAGES = [];
+  renderGalleryPreview();
+  dzFileInput.value='';
   document.getElementById('cancelEditBtn').style.display='none';
 }
 document.getElementById('cancelEditBtn').addEventListener('click', resetProductForm);
